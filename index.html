@@ -34,11 +34,20 @@ button{cursor:pointer}
 .face.front{transform:rotateY(0deg) translateZ(1px)}
 .face.back{transform:rotateY(180deg) translateZ(1px)}
 .face img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;pointer-events:none;user-select:none}
+.front-hotspot{position:absolute;display:block;z-index:3;border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:8px}
+.front-hotspot:focus-visible,.back-hotspot:focus-visible{outline:3px solid #e84b35;outline-offset:2px;opacity:1}
+.front-hotspot.name{left:9%;top:42%;width:48%;height:14%}
+.front-hotspot.phone{left:10%;top:56%;width:45%;height:8%}
+.front-hotspot.email{left:10%;top:64%;width:50%;height:8%}
+.front-hotspot.address{left:9%;top:73%;width:53%;height:19%}
+.front-hotspot.instagram{left:70%;top:71%;width:12%;height:20%}
+.front-hotspot.whatsapp{left:83%;top:71%;width:13%;height:20%}
+.front-hotspot.logo{left:9%;top:8%;width:30%;height:29%}
+.front-hotspot.services{left:70%;top:25%;width:27%;height:35%}
 .back-hotspot{
  position:absolute;inset:0;border:0;background:transparent;border-radius:12px;
  color:transparent;opacity:0;cursor:pointer;
 }
-.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:27px 0 0}
 .btn{
  border:1px solid #25313a;background:#fff;color:#25313a;border-radius:999px;
  padding:11px 20px;font-size:11px;letter-spacing:.12em;font-weight:750;
@@ -100,7 +109,7 @@ button{cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:620px){
  .page{padding-top:32px}.stage{width:94vw}.face{border-radius:8px}
- .controls{margin-top:22px}.btn{padding:10px 15px}
+ .btn{padding:10px 15px}
  .wheel-wrap{grid-template-columns:1fr}.wheel-info{min-height:0}
  .detail-grid,.service-list{grid-template-columns:1fr}
  .dialog{border-radius:18px}
@@ -119,6 +128,14 @@ button{cursor:pointer}
       <div class="card" id="card">
         <div class="face front">
           <img src="./1.png" alt="Jack Pang business card front">
+          <button class="front-hotspot logo" id="logoHotspot" aria-label="Open company information"></button>
+          <button class="front-hotspot name" id="nameHotspot" aria-label="Open Jack Pang profile"></button>
+          <a class="front-hotspot phone" href="tel:+601139781903" aria-label="Call Jack Pang"></a>
+          <a class="front-hotspot email" href="mailto:Jackiiiii272@Gmail.com" aria-label="Email Jack Pang"></a>
+          <button class="front-hotspot address" id="addressHotspot" aria-label="Choose company website or map"></button>
+          <a class="front-hotspot instagram" href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Open Instagram"></a>
+          <a class="front-hotspot whatsapp" href="https://wa.me/601139781903" target="_blank" rel="noopener" aria-label="Open WhatsApp"></a>
+          <button class="front-hotspot services" id="servicesHotspot" aria-label="Explore services"></button>
         </div>
         <div class="face back">
           <img src="./2.png" alt="Jack Pang business card back">
@@ -128,21 +145,7 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <div class="controls">
-    <button class="btn primary" id="flipBtn">FLIP CARD ↻</button>
-    <button class="btn" id="profileBtn">MY PROFILE</button>
-    <button class="btn" id="servicesBtn">MY SERVICES</button>
-    <button class="btn" id="resetBtn">RESET VIEW</button>
-  </div>
-  <div class="hint">DRAG TO ROTATE 360° · FLIP THE CARD · EXPLORE THE INTERACTIVE DETAILS</div>
-
-  <nav class="quicklinks" aria-label="Quick contact links">
-    <a href="tel:+601139781903">Call</a>
-    <a href="https://wa.me/601139781903" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="mailto:Jackiiiii272@Gmail.com">Email</a>
-    <a href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://therfspartners.com/" target="_blank" rel="noopener">Company</a>
-  </nav>
+  <div class="hint">DRAG TO ROTATE 360° · TAP YOUR NAME, SOCIAL ICONS OR ADDRESS TO EXPLORE</div>
   <div class="footer">MONEY IS A TOOL. TIME IS A LUXURY. FREEDOM IS THE GOAL.</div>
 </main>
 
@@ -161,9 +164,9 @@ button{cursor:pointer}
   </div>
   <p class="lead" style="margin-top:20px">“我只是个卖雨伞的，只为暴雨袭来时，你我都不会被打湿。”</p>
   <p class="lead"><i>Money is a tool. Time is a luxury. Freedom is the goal.</i></p>
-  <div class="controls" style="justify-content:flex-start;margin-top:12px">
-   <a class="btn primary" href="https://wa.me/601139781903" target="_blank" rel="noopener" style="text-decoration:none">LET'S CONNECT</a>
-   <a class="btn" href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener" style="text-decoration:none">INSTAGRAM</a>
+  <div class="detail-grid">
+   <a class="detail" href="https://wa.me/601139781903" target="_blank" rel="noopener"><small>Connect</small><strong>WhatsApp Jack</strong></a>
+   <a class="detail" href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener"><small>Follow</small><strong>Instagram</strong></a>
   </div>
  </section>
 </div>
@@ -227,12 +230,9 @@ button{cursor:pointer}
   <p class="lead">A financial services partner supporting conversations around protection and financial planning. Learn more about the company and its services through its official website.</p>
   <div class="detail">
    <small>Office</small>
-   <strong>The RFS Partners, Level 12, Menara KWSP, 8 Jalan Sultan Ahmad Shah, 10050 Penang, Malaysia</strong>
+   <strong>The RFS Partners, Level 17, Menara KWSP, 8 Jalan Sultan Ahmad Shah, 10050 Penang, Malaysia</strong>
   </div>
-  <div class="controls" style="justify-content:flex-start">
-   <a class="btn primary" href="https://therfspartners.com/" target="_blank" rel="noopener" style="text-decoration:none">VISIT WEBSITE</a>
-   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+12+Menara+KWSP+Penang+Malaysia" target="_blank" rel="noopener" style="text-decoration:none">OPEN MAPS</a>
-  </div>
+  <p class="lead" style="margin-top:14px">Tap the address on the card to choose the company website or Google Maps.</p>
  </section>
 </div>
 
@@ -249,7 +249,25 @@ button{cursor:pointer}
    <button class="detail" id="copyPhone"><small>Copy phone number</small><strong>+60 11-3978 1903</strong><p>Copy number to clipboard</p></button>
    <a class="detail" href="mailto:Jackiiiii272@Gmail.com"><small>Email</small><strong>Jackiiiii272@Gmail.com</strong><p>Open your email app</p></a>
    <button class="detail" id="copyEmail"><small>Copy email</small><strong>Jackiiiii272@Gmail.com</strong><p>Copy email address</p></button>
-   <a class="detail" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+12+Menara+KWSP+Penang+Malaysia" target="_blank" rel="noopener"><small>Office location</small><strong>Menara KWSP, Penang</strong><p>Open location in Google Maps</p></a>
+   <a class="detail" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+17+Menara+KWSP+Penang+Malaysia" target="_blank" rel="noopener"><small>Office location</small><strong>Menara KWSP, Penang</strong><p>Open location in Google Maps</p></a>
+  </div>
+ </section>
+</div>
+
+<!-- Address choices -->
+<div class="overlay" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="eyebrow">OFFICE LOCATION</div>
+  <h2 id="addressTitle">Where would you like to go?</h2>
+  <p class="lead">Choose one of the links below.</p>
+  <div class="detail-grid">
+   <a class="detail" href="https://therfspartners.com/" target="_blank" rel="noopener">
+    <small>Option 01</small><strong>Company Website</strong><p>Visit The RFS Partners official website</p>
+   </a>
+   <a class="detail" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+17+Menara+KWSP+8+Jalan+Sultan+Ahmad+Shah+10050+Penang+Malaysia" target="_blank" rel="noopener">
+    <small>Option 02</small><strong>Google Maps</strong><p>Open the office location in Google Maps</p>
+   </a>
   </div>
  </section>
 </div>
@@ -265,8 +283,12 @@ button{cursor:pointer}
  function render(){card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;}
  function snap(){card.style.transition=reduced?'none':'transform .75s cubic-bezier(.2,.75,.2,1)';}
  function free(){card.style.transition='none';}
+ stage.addEventListener('dblclick',e=>{
+   if(e.target.closest('.front-hotspot,.back-hotspot')) return;
+   snap();ry+=180;rx=0;rz=0;render();
+ });
  stage.addEventListener('pointerdown',e=>{
-   if(e.target.closest('.back-hotspot')) return;
+   if(e.target.closest('.front-hotspot,.back-hotspot')) return;
    dragging=true;moved=false;startX=e.clientX;startY=e.clientY;baseY=ry;baseX=rx;
    free();stage.setPointerCapture(e.pointerId);
  });
@@ -279,24 +301,17 @@ button{cursor:pointer}
  function stop(){if(!dragging)return;dragging=false;snap();}
  stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
  stage.addEventListener('lostpointercapture',stop);
- document.getElementById('flipBtn').addEventListener('click',()=>{snap();ry+=180;rx=0;rz=0;render();});
- document.getElementById('resetBtn').addEventListener('click',()=>{snap();ry=0;rx=0;rz=0;render();});
-
- const modals=['profileModal','servicesModal','wheelModal','companyModal','contactModal'].map(id=>document.getElementById(id));
+ const modals=['profileModal','servicesModal','wheelModal','companyModal','contactModal','addressModal'].map(id=>document.getElementById(id));
  function openModal(id){modals.forEach(m=>m.classList.toggle('open',m.id===id));document.body.style.overflow='hidden';}
  function closeModals(){modals.forEach(m=>m.classList.remove('open'));document.body.style.overflow='';}
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModals));
  modals.forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals();}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
- document.getElementById('profileBtn').addEventListener('click',()=>openModal('profileModal'));
- document.getElementById('servicesBtn').addEventListener('click',()=>openModal('servicesModal'));
+ document.getElementById('nameHotspot').addEventListener('click',()=>openModal('profileModal'));
+ document.getElementById('servicesHotspot').addEventListener('click',()=>openModal('servicesModal'));
+ document.getElementById('logoHotspot').addEventListener('click',()=>openModal('companyModal'));
+ document.getElementById('addressHotspot').addEventListener('click',()=>openModal('addressModal'));
  document.getElementById('openWheel').addEventListener('click',e=>{e.stopPropagation();openModal('wheelModal');});
- // Company/contact hotspots are accessible from the front image via quick action buttons.
- const quick=document.querySelector('.quicklinks');
- const companyLink=document.createElement('a');companyLink.href='#company';companyLink.textContent='About RFS';
- companyLink.addEventListener('click',e=>{e.preventDefault();openModal('companyModal');});quick.appendChild(companyLink);
- const contactLink=document.createElement('a');contactLink.href='#contact';contactLink.textContent='Contact';
- contactLink.addEventListener('click',e=>{e.preventDefault();openModal('contactModal');});quick.appendChild(contactLink);
 
  const descriptions=[
   ['Health & Energy','Your health gives you the energy to enjoy the life you are building. What would feeling your best allow you to do?'],
