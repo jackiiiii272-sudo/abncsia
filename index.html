@@ -16,23 +16,22 @@
 body {
   min-height: 100vh;
   min-height: 100svh;
-  background: radial-gradient(circle at center, #ffffff, #f4f5f7);
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
   color: #252932;
+  background:
+    radial-gradient(circle at 50% 40%, #ffffff 0%, #f8f9fb 60%, #edf0f4 100%);
 }
 
 .page {
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 25px 15px 60px;
+  justify-content: center;
+  padding: 25px 15px 55px;
 }
 
 .heading {
@@ -57,9 +56,10 @@ body {
   width: min(88vw, 760px);
   aspect-ratio: 1050 / 600;
   perspective: 1600px;
+  position: relative;
   cursor: grab;
   touch-action: pan-y;
-  position: relative;
+  user-select: none;
 }
 
 .scene:active {
@@ -72,7 +72,9 @@ body {
   height: 100%;
   transform-style: preserve-3d;
   will-change: transform;
-  filter: drop-shadow(0 25px 24px rgba(0,0,0,.16));
+  filter:
+    drop-shadow(0 20px 18px rgba(0,0,0,.10))
+    drop-shadow(0 35px 30px rgba(0,0,0,.12));
 }
 
 .face {
@@ -80,49 +82,50 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
   border-radius: 12px;
-  background: #fff;
-  border: 1px solid #d1d5da;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #cbd0d7;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .face img {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: fill;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* FRONT: 1.png */
+/* FRONT IMAGE */
 .front {
-  transform: rotateY(0deg) translateZ(2px);
+  transform: rotateY(0deg) translateZ(3px);
 }
 
-/* BACK: 2.png */
+/* BACK IMAGE */
 .back {
-  transform: rotateY(180deg) translateZ(2px);
+  transform: rotateY(180deg) translateZ(3px);
 }
 
-/* Card edge */
-.card-edge {
+/* Card body */
+.card-body {
   position: absolute;
   inset: 0;
   border-radius: 12px;
   background: linear-gradient(
-    180deg,
-    #e4e6e9,
+    135deg,
+    #e8eaed,
     #aeb4bc,
-    #e7e9ec
+    #f3f4f6,
+    #aeb4bc
   );
-  transform: translateZ(-2px);
-  pointer-events: none;
+  transform: translateZ(-3px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  pointer-events: none;
 }
 
 .controls {
@@ -136,7 +139,7 @@ button {
   padding: 13px 22px;
   border-radius: 30px;
   border: 1px solid #d8dce2;
-  background: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.9);
   color: #303640;
   font-size: 11px;
   letter-spacing: 2px;
@@ -201,23 +204,18 @@ button:hover {
 
     <div class="card" id="card">
 
-      <!-- BACK SIDE: 2.png -->
-      <div class="face back">
-        <img src="./2.png"
-             alt="Jack Pang card back"
-             draggable="false">
-      </div>
-
-      <!-- FRONT SIDE: 1.png -->
       <div class="face front">
-        <img src="./1.png"
-             alt="Jack Pang card front"
-             draggable="false">
+        <img src="1.png" alt="Business Card Front">
       </div>
 
-      <div class="card-edge"></div>
+      <div class="face back">
+        <img src="2.png" alt="Business Card Back">
+      </div>
+
+      <div class="card-body"></div>
 
     </div>
+
   </div>
 
   <div class="controls">
@@ -259,10 +257,12 @@ function render() {
 
 scene.addEventListener("pointerdown", (e) => {
   dragging = true;
+
   startX = e.clientX;
   startY = e.clientY;
   startAngle = angle;
 
+  card.style.transition = "none";
   scene.setPointerCapture(e.pointerId);
 });
 
@@ -280,7 +280,7 @@ scene.addEventListener("pointermove", (e) => {
   render();
 });
 
-function stopDrag() {
+function stopDragging() {
   if (!dragging) return;
 
   dragging = false;
@@ -295,8 +295,8 @@ function stopDrag() {
   }, 520);
 }
 
-scene.addEventListener("pointerup", stopDrag);
-scene.addEventListener("pointercancel", stopDrag);
+scene.addEventListener("pointerup", stopDragging);
+scene.addEventListener("pointercancel", stopDragging);
 
 flipBtn.addEventListener("click", () => {
   angle += 180;
