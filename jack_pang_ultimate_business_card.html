@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Jack Pang | Digital Business Card</title>
+<style>
+:root{
+  --ink:#17212b;--muted:#687581;--accent:#e84b35;--line:#e8edf0;
+  --paper:#fff;--soft:#f6f8f9;--shadow:0 24px 70px rgba(20,35,48,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0%,#fbfcfd 55%,#f1f4f6 100%);
+}
+button,a{font:inherit}
+button{cursor:pointer}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:42px 18px 34px}
+.brand{font-size:12px;letter-spacing:.34em;font-weight:800;color:#26323b;margin:4px 0 9px;text-transform:uppercase}
+.page-title{font-size:clamp(25px,4vw,38px);letter-spacing:.13em;font-weight:750;margin:0;text-align:center}
+.subtitle{font-size:12px;letter-spacing:.22em;color:#87929a;margin:10px 0 30px;text-align:center}
+.stage{width:min(88vw,760px);perspective:1500px;perspective-origin:50% 50%;touch-action:pan-y}
+.scene{position:relative;width:100%;aspect-ratio:1050/600;transform-style:preserve-3d}
+.card{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.face{
+ position:absolute;inset:0;overflow:hidden;border-radius:12px;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:#fff;box-shadow:var(--shadow);
+}
+.face.front{transform:rotateY(0deg) translateZ(1px)}
+.face.back{transform:rotateY(180deg) translateZ(1px)}
+.face img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;pointer-events:none;user-select:none}
+.back-hotspot{
+ position:absolute;inset:0;border:0;background:transparent;border-radius:12px;
+ color:transparent;opacity:0;cursor:pointer;
+}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:27px 0 0}
+.btn{
+ border:1px solid #25313a;background:#fff;color:#25313a;border-radius:999px;
+ padding:11px 20px;font-size:11px;letter-spacing:.12em;font-weight:750;
+ transition:transform .2s,background .2s,color .2s,box-shadow .2s;
+}
+.btn:hover{background:#25313a;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px #1b29331c}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#c93c2a}
+.hint{font-size:10px;letter-spacing:.18em;color:#9aa4aa;margin-top:17px;text-align:center}
+.quicklinks{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:24px 0 0}
+.quicklinks a{color:#65727b;text-decoration:none;font-size:12px;padding:7px 10px;border-bottom:1px solid transparent}
+.quicklinks a:hover{color:var(--accent);border-color:var(--accent)}
+.footer{font-size:10px;color:#a2abb0;letter-spacing:.1em;margin-top:auto;padding-top:38px;text-align:center}
+
+/* dialogs */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(13,22,29,.56);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}
+.dialog{
+ position:relative;width:min(680px,100%);max-height:min(88vh,900px);overflow:auto;
+ background:#fff;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:0 30px 100px #0004;
+ animation:rise .25s ease-out;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.close{
+ position:absolute;right:15px;top:15px;width:36px;height:36px;border-radius:50%;
+ border:1px solid var(--line);background:#fff;color:#394650;font-size:20px;line-height:1;
+}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:800;text-transform:uppercase}
+.dialog h2{font-size:clamp(23px,4vw,32px);margin:9px 38px 10px 0;letter-spacing:-.03em}
+.lead{color:var(--muted);line-height:1.7;font-size:14px;margin:0 0 20px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.detail{
+ border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;
+ background:#fff;color:var(--ink);text-decoration:none;display:block;min-width:0;
+}
+.detail:hover{border-color:#e9a095;background:#fffaf9}
+.detail small{display:block;color:#8b969d;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.detail strong{font-size:13px;overflow-wrap:anywhere}
+.detail p{font-size:12px;color:var(--muted);line-height:1.55;margin:7px 0 0}
+.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{border:1px solid var(--line);border-radius:13px;background:#fff;padding:15px;text-align:left}
+.service:hover{border-color:#e9a095;background:#fffaf9}
+.service b{display:block;font-size:13px;margin-bottom:6px}
+.service span{font-size:12px;color:var(--muted);line-height:1.5}
+.service.active{border-color:var(--accent);background:#fff8f6}
+.service-detail{border-radius:14px;background:var(--soft);padding:17px;margin-top:13px;min-height:82px}
+.service-detail b{font-size:14px}.service-detail p{font-size:13px;line-height:1.65;color:var(--muted);margin:7px 0 0}
+.wheel-wrap{display:grid;grid-template-columns:minmax(230px,1fr) minmax(180px,.8fr);gap:20px;align-items:center}
+#wheel{width:100%;max-width:390px;display:block;margin:auto;overflow:visible}
+.wheel-segment{cursor:pointer;stroke:#fff;stroke-width:2;transition:opacity .15s,filter .15s}
+.wheel-segment:hover,.wheel-segment.selected{filter:brightness(.88);stroke:#26323a;stroke-width:3}
+.wheel-label{font-size:10px;font-weight:800;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.wheel-info{border:1px solid var(--line);border-radius:15px;padding:17px}
+.wheel-info h3{font-size:17px;margin:7px 0}.wheel-info p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+.wheel-info .btn{margin-top:15px}
+.wheel-bottom{text-align:center;margin-top:18px}
+.company-mark{width:54px;height:54px;border-radius:15px;background:#fff1ee;color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:14px}
+.toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#1e2a32;color:white;padding:11px 16px;border-radius:99px;font-size:12px;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){
+ .page{padding-top:32px}.stage{width:94vw}.face{border-radius:8px}
+ .controls{margin-top:22px}.btn{padding:10px 15px}
+ .wheel-wrap{grid-template-columns:1fr}.wheel-info{min-height:0}
+ .detail-grid,.service-list{grid-template-columns:1fr}
+ .dialog{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="brand">THE RFS PARTNERS</div>
+  <h1 class="page-title">JACK PANG</h1>
+  <p class="subtitle">DIGITAL BUSINESS CARD · WEALTH PLANNER</p>
+
+  <div class="stage" id="stage" aria-label="Interactive 3D business card. Drag to rotate.">
+    <div class="scene">
+      <div class="card" id="card">
+        <div class="face front">
+          <img src="./1.png" alt="Jack Pang business card front">
+        </div>
+        <div class="face back">
+          <img src="./2.png" alt="Jack Pang business card back">
+          <button class="back-hotspot" id="openWheel" aria-label="Open Designing Lifestyle wheel">Open Lifestyle Wheel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="flipBtn">FLIP CARD ↻</button>
+    <button class="btn" id="profileBtn">MY PROFILE</button>
+    <button class="btn" id="servicesBtn">MY SERVICES</button>
+    <button class="btn" id="resetBtn">RESET VIEW</button>
+  </div>
+  <div class="hint">DRAG TO ROTATE 360° · FLIP THE CARD · EXPLORE THE INTERACTIVE DETAILS</div>
+
+  <nav class="quicklinks" aria-label="Quick contact links">
+    <a href="tel:+601139781903">Call</a>
+    <a href="https://wa.me/601139781903" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:Jackiiiii272@Gmail.com">Email</a>
+    <a href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://therfspartners.com/" target="_blank" rel="noopener">Company</a>
+  </nav>
+  <div class="footer">MONEY IS A TOOL. TIME IS A LUXURY. FREEDOM IS THE GOAL.</div>
+</main>
+
+<!-- Profile -->
+<div class="overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="eyebrow">A LITTLE INTRODUCTION</div>
+  <h2 id="profileTitle">Hello, I'm Jack Pang.</h2>
+  <p class="lead">彭俊智 · Student Ambassador Wealth Planner</p>
+  <div class="detail-grid">
+   <div class="detail"><small>Education</small><strong>Bachelor of Finance and Investment</strong></div>
+   <div class="detail"><small>Professional</small><strong>FPAM Associate Member</strong></div>
+   <div class="detail"><small>About me</small><strong>Born in 2005 · Coffee · Gym</strong></div>
+   <div class="detail"><small>My approach</small><strong>Plan with purpose. Live with freedom.</strong></div>
+  </div>
+  <p class="lead" style="margin-top:20px">“我只是个卖雨伞的，只为暴雨袭来时，你我都不会被打湿。”</p>
+  <p class="lead"><i>Money is a tool. Time is a luxury. Freedom is the goal.</i></p>
+  <div class="controls" style="justify-content:flex-start;margin-top:12px">
+   <a class="btn primary" href="https://wa.me/601139781903" target="_blank" rel="noopener" style="text-decoration:none">LET'S CONNECT</a>
+   <a class="btn" href="https://www.instagram.com/jack_pangggg?lqvp=ZWtvcXRlZXR3cjE%3D&utm_source=qr" target="_blank" rel="noopener" style="text-decoration:none">INSTAGRAM</a>
+  </div>
+ </section>
+</div>
+
+<!-- Services -->
+<div class="overlay" id="servicesModal" role="dialog" aria-modal="true" aria-labelledby="servicesTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="eyebrow">HOW I CAN HELP</div>
+  <h2 id="servicesTitle">Planning for what matters.</h2>
+  <p class="lead">Choose a service to learn what we can explore together. Recommendations depend on your needs and suitability.</p>
+  <div class="service-list" id="serviceList">
+   <button class="service active" data-service="0"><b>01 · Life Insurance</b><span>Financial protection for the people who matter.</span></button>
+   <button class="service" data-service="1"><b>02 · Medical Planning</b><span>Prepare for the financial impact of medical needs.</span></button>
+   <button class="service" data-service="2"><b>03 · Income Protection</b><span>Help protect your income when life takes an unexpected turn.</span></button>
+   <button class="service" data-service="3"><b>04 · Retirement Planning</b><span>Build a plan for the lifestyle you want later.</span></button>
+   <button class="service" data-service="4"><b>05 · Education Fund</b><span>Prepare ahead for a child's future education costs.</span></button>
+   <button class="service" data-service="5"><b>06 · Legacy Planning</b><span>Think ahead about the wealth and values you leave behind.</span></button>
+   <button class="service" data-service="6"><b>07 · Business Insurance</b><span>Explore protection needs for business owners and key people.</span></button>
+  </div>
+  <div class="service-detail" id="serviceDetail"><b>Life Insurance</b><p>Let's understand your responsibilities, priorities and protection gap before discussing suitable options.</p></div>
+  <div class="controls" style="justify-content:flex-start;margin-top:16px">
+   <a class="btn primary" href="https://wa.me/601139781903" target="_blank" rel="noopener" style="text-decoration:none">DISCUSS YOUR NEEDS</a>
+  </div>
+ </section>
+</div>
+
+<!-- Lifestyle wheel -->
+<div class="overlay" id="wheelModal" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="eyebrow">DESIGNING LIFESTYLE</div>
+  <h2 id="wheelTitle">What does your ideal life look like?</h2>
+  <p class="lead">Explore the 10 areas of your lifestyle. Select a segment to see a prompt and start a conversation about your priorities.</p>
+  <div class="wheel-wrap">
+   <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Interactive 10-part lifestyle wheel">
+    <circle cx="200" cy="200" r="190" fill="#f4f6f7"/>
+    <g id="wheelSegments"></g>
+    <circle cx="200" cy="200" r="48" fill="#fff" stroke="#e8edf0" stroke-width="2"/>
+    <text x="200" y="195" text-anchor="middle" font-size="11" font-weight="900" fill="#26323a">YOUR</text>
+    <text x="200" y="211" text-anchor="middle" font-size="11" font-weight="900" fill="#26323a">LIFESTYLE</text>
+   </svg>
+   <div class="wheel-info">
+    <div class="eyebrow" id="wheelNumber">AREA 01</div>
+    <h3 id="wheelArea">Health & Energy</h3>
+    <p id="wheelDescription">Your health gives you the energy to enjoy the life you're building. What would feeling your best allow you to do?</p>
+    <a class="btn primary" href="https://docs.google.com/forms/u/1/d/e/1FAIpQLSeFoxBjxUheIRXIDPxW0tg4U_BL2_a-CGX5fk-Wr_vACQZytA/formResponse" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">START YOUR FIRST STEP →</a>
+   </div>
+  </div>
+  <div class="wheel-bottom"><button class="btn" id="wheelReset">EXPLORE FROM THE BEGINNING</button></div>
+ </section>
+</div>
+
+<!-- Company -->
+<div class="overlay" id="companyModal" role="dialog" aria-modal="true" aria-labelledby="companyTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="company-mark">RFS</div>
+  <div class="eyebrow">OUR PARTNER</div>
+  <h2 id="companyTitle">The RFS Partners</h2>
+  <p class="lead">A financial services partner supporting conversations around protection and financial planning. Learn more about the company and its services through its official website.</p>
+  <div class="detail">
+   <small>Office</small>
+   <strong>The RFS Partners, Level 12, Menara KWSP, 8 Jalan Sultan Ahmad Shah, 10050 Penang, Malaysia</strong>
+  </div>
+  <div class="controls" style="justify-content:flex-start">
+   <a class="btn primary" href="https://therfspartners.com/" target="_blank" rel="noopener" style="text-decoration:none">VISIT WEBSITE</a>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+12+Menara+KWSP+Penang+Malaysia" target="_blank" rel="noopener" style="text-decoration:none">OPEN MAPS</a>
+  </div>
+ </section>
+</div>
+
+<!-- Contact -->
+<div class="overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+ <section class="dialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <div class="eyebrow">LET'S TALK</div>
+  <h2 id="contactTitle">Make the first connection.</h2>
+  <p class="lead">Choose the easiest way to reach me.</p>
+  <div class="detail-grid">
+   <a class="detail" href="tel:+601139781903"><small>Call</small><strong>+60 11-3978 1903</strong><p>Call directly from your device</p></a>
+   <a class="detail" href="https://wa.me/601139781903" target="_blank" rel="noopener"><small>WhatsApp</small><strong>Message Jack</strong><p>Start a WhatsApp conversation</p></a>
+   <button class="detail" id="copyPhone"><small>Copy phone number</small><strong>+60 11-3978 1903</strong><p>Copy number to clipboard</p></button>
+   <a class="detail" href="mailto:Jackiiiii272@Gmail.com"><small>Email</small><strong>Jackiiiii272@Gmail.com</strong><p>Open your email app</p></a>
+   <button class="detail" id="copyEmail"><small>Copy email</small><strong>Jackiiiii272@Gmail.com</strong><p>Copy email address</p></button>
+   <a class="detail" href="https://www.google.com/maps/search/?api=1&query=The+RFS+Partners+Level+12+Menara+KWSP+Penang+Malaysia" target="_blank" rel="noopener"><small>Office location</small><strong>Menara KWSP, Penang</strong><p>Open location in Google Maps</p></a>
+  </div>
+ </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+ const card=document.getElementById('card');
+ const stage=document.getElementById('stage');
+ let ry=0,rx=0,rz=0,dragging=false,startX=0,startY=0,baseY=0,baseX=0,moved=false;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function render(){card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;}
+ function snap(){card.style.transition=reduced?'none':'transform .75s cubic-bezier(.2,.75,.2,1)';}
+ function free(){card.style.transition='none';}
+ stage.addEventListener('pointerdown',e=>{
+   if(e.target.closest('.back-hotspot')) return;
+   dragging=true;moved=false;startX=e.clientX;startY=e.clientY;baseY=ry;baseX=rx;
+   free();stage.setPointerCapture(e.pointerId);
+ });
+ stage.addEventListener('pointermove',e=>{
+   if(!dragging)return;
+   const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+   ry=baseY+dx*.62;rx=Math.max(-22,Math.min(22,baseX-dy*.22));render();
+ });
+ function stop(){if(!dragging)return;dragging=false;snap();}
+ stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
+ stage.addEventListener('lostpointercapture',stop);
+ document.getElementById('flipBtn').addEventListener('click',()=>{snap();ry+=180;rx=0;rz=0;render();});
+ document.getElementById('resetBtn').addEventListener('click',()=>{snap();ry=0;rx=0;rz=0;render();});
+
+ const modals=['profileModal','servicesModal','wheelModal','companyModal','contactModal'].map(id=>document.getElementById(id));
+ function openModal(id){modals.forEach(m=>m.classList.toggle('open',m.id===id));document.body.style.overflow='hidden';}
+ function closeModals(){modals.forEach(m=>m.classList.remove('open'));document.body.style.overflow='';}
+ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModals));
+ modals.forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals();}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
+ document.getElementById('profileBtn').addEventListener('click',()=>openModal('profileModal'));
+ document.getElementById('servicesBtn').addEventListener('click',()=>openModal('servicesModal'));
+ document.getElementById('openWheel').addEventListener('click',e=>{e.stopPropagation();openModal('wheelModal');});
+ // Company/contact hotspots are accessible from the front image via quick action buttons.
+ const quick=document.querySelector('.quicklinks');
+ const companyLink=document.createElement('a');companyLink.href='#company';companyLink.textContent='About RFS';
+ companyLink.addEventListener('click',e=>{e.preventDefault();openModal('companyModal');});quick.appendChild(companyLink);
+ const contactLink=document.createElement('a');contactLink.href='#contact';contactLink.textContent='Contact';
+ contactLink.addEventListener('click',e=>{e.preventDefault();openModal('contactModal');});quick.appendChild(contactLink);
+
+ const descriptions=[
+  ['Health & Energy','Your health gives you the energy to enjoy the life you are building. What would feeling your best allow you to do?'],
+  ['Family & Relationships','The people around you shape your everyday life. What kind of time, support and memories matter most?'],
+  ['Career & Purpose','A meaningful career can create options and purpose. What would a fulfilling working life look like?'],
+  ['Financial Freedom','Financial confidence is about having choices. What would greater financial freedom make possible?'],
+  ['Home & Environment','Your surroundings influence how you feel and live. What does your ideal home environment look like?'],
+  ['Travel & Experiences','Experiences create stories that stay with us. Where would you love to go or what would you love to experience?'],
+  ['Personal Growth','Learning and growth help you move towards the person you want to become. What would you like to develop?'],
+  ['Lifestyle & Leisure','Rest, hobbies and fun are part of a balanced life. What do you wish you had more time for?'],
+  ['Giving & Contribution','Making a difference can bring deep meaning. Who or what would you like to contribute to?'],
+  ['Legacy & Future','Your future is shaped by the choices you make today. What would you like your future self or family to remember?']
+ ];
+ const colors=['#e85a43','#e98a4a','#d9a83f','#86a65a','#4f9b8d','#4d91b4','#637bb5','#8a70ad','#b36d9b','#bd7770'];
+ const group=document.getElementById('wheelSegments');
+ const cx=200,cy=200,r=188,inner=53,n=10;
+ function point(radius,angle){return [cx+radius*Math.cos(angle),cy+radius*Math.sin(angle)];}
+ function pathFor(a0,a1){
+   const p1=point(r,a0),p2=point(r,a1),p3=point(inner,a1),p4=point(inner,a0);
+   return `M ${p1[0]} ${p1[1]} A ${r} ${r} 0 0 1 ${p2[0]} ${p2[1]} L ${p3[0]} ${p3[1]} A ${inner} ${inner} 0 0 0 ${p4[0]} ${p4[1]} Z`;
+ }
+ function selectArea(i){
+   document.querySelectorAll('.wheel-segment').forEach((el,j)=>el.classList.toggle('selected',j===i));
+   document.getElementById('wheelNumber').textContent=`AREA ${String(i+1).padStart(2,'0')}`;
+   document.getElementById('wheelArea').textContent=descriptions[i][0];
+   document.getElementById('wheelDescription').textContent=descriptions[i][1];
+ }
+ for(let i=0;i<n;i++){
+   const a0=-Math.PI/2+i*2*Math.PI/n+.012,a1=-Math.PI/2+(i+1)*2*Math.PI/n-.012;
+   const mid=(a0+a1)/2,[lx,ly]=point(122,mid);
+   const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   p.setAttribute('d',pathFor(a0,a1));p.setAttribute('fill',colors[i]);p.setAttribute('class','wheel-segment');
+   p.addEventListener('click',()=>selectArea(i));
+   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+   t.setAttribute('x',lx);t.setAttribute('y',ly);t.setAttribute('class','wheel-label');
+   const short=descriptions[i][0].replace(' & ',' &\n');
+   const words=short.split(' ');
+   if(words.length>2){t.textContent='';const t1=document.createElementNS('http://www.w3.org/2000/svg','tspan');t1.setAttribute('x',lx);t1.setAttribute('dy','-5');t1.textContent=words.slice(0,2).join(' ');const t2=document.createElementNS('http://www.w3.org/2000/svg','tspan');t2.setAttribute('x',lx);t2.setAttribute('dy','12');t2.textContent=words.slice(2).join(' ');t.append(t1,t2);}else t.textContent=short;
+   g.append(p,t);group.append(g);
+ }
+ selectArea(0);
+ document.getElementById('wheelReset').addEventListener('click',()=>selectArea(0));
+
+ const toast=document.getElementById('toast');let toastTimer;
+ function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
+ async function copy(value,label){
+   try{await navigator.clipboard.writeText(value);notify(label+' copied');}
+   catch(e){const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);input.select();document.execCommand('copy');input.remove();notify(label+' copied');}
+ }
+ document.getElementById('copyPhone').addEventListener('click',()=>copy('+601139781903','Phone number'));
+ document.getElementById('copyEmail').addEventListener('click',()=>copy('Jackiiiii272@Gmail.com','Email address'));
+ // Report broken image paths visibly instead of leaving a mysterious blank card.
+ document.querySelectorAll('.face img').forEach(img=>img.addEventListener('error',()=>{
+   img.parentElement.style.background='#fff3f1';
+   const note=document.createElement('div');
+   note.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#a33;font-size:14px';
+   note.textContent=`Image not found: ${img.getAttribute('src')} — check that the image is in the repository root with this exact filename.`;
+   img.parentElement.appendChild(note);
+ }));
+})();
+</script>
+</body>
+</html>
