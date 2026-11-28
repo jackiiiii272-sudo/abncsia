@@ -9,57 +9,33 @@
 <style>
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
-  overflow: hidden;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #252932;
-  background:
-    radial-gradient(circle at 50% 40%, #ffffff 0%, #f8f9fb 60%, #edf0f4 100%);
-}
-
-.page {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 25px 15px 55px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-.heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.heading h1 {
-  font-size: clamp(23px, 4vw, 32px);
-  letter-spacing: 7px;
-  font-weight: 600;
-}
-
-.heading p {
-  color: #9299a4;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 12px;
+h1 {
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+  color: #222;
 }
 
 .scene {
-  width: min(88vw, 760px);
+  width: min(84vw, 700px);
   aspect-ratio: 1050 / 600;
-  perspective: 1600px;
-  position: relative;
+  perspective: 1400px;
   cursor: grab;
   touch-action: pan-y;
-  user-select: none;
 }
 
 .scene:active {
@@ -71,10 +47,12 @@ body {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  will-change: transform;
-  filter:
-    drop-shadow(0 20px 18px rgba(0,0,0,.10))
-    drop-shadow(0 35px 30px rgba(0,0,0,.12));
+  transform: rotateX(0deg) rotateY(0deg);
+  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.dragging {
+  transition: none;
 }
 
 .face {
@@ -82,234 +60,143 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
   overflow: hidden;
-  background: white;
-  border: 1px solid #cbd0d7;
+  border-radius: 12px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.16);
 }
 
 .face img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  object-fit: fill;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-/* FRONT IMAGE */
-.front {
-  transform: rotateY(0deg) translateZ(3px);
-}
-
-/* BACK IMAGE */
-.back {
-  transform: rotateY(180deg) translateZ(3px);
-}
-
-/* Card body */
-.card-body {
-  position: absolute;
-  inset: 0;
+  object-fit: contain;
   border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    #e8eaed,
-    #aeb4bc,
-    #f3f4f6,
-    #aeb4bc
-  );
-  transform: translateZ(-3px);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  pointer-events: none;
 }
 
-.controls {
+.front {
+  transform: rotateY(0deg);
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.buttons {
   display: flex;
-  gap: 12px;
-  margin-top: 70px;
+  gap: 14px;
+  margin-top: 35px;
 }
 
 button {
-  min-width: 125px;
-  padding: 13px 22px;
+  padding: 12px 25px;
+  border: 1px solid #222;
+  background: white;
+  color: #222;
   border-radius: 30px;
-  border: 1px solid #d8dce2;
-  background: rgba(255,255,255,.9);
-  color: #303640;
-  font-size: 11px;
-  letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 5px 18px rgba(0,0,0,.06);
-  transition: .25s ease;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
 button:hover {
-  background: #252932;
+  background: #222;
   color: white;
-  transform: translateY(-3px);
 }
 
 .hint {
-  color: #a0a6af;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 24px;
-  text-align: center;
-}
-
-.footer {
-  position: fixed;
-  bottom: 22px;
-  color: #a0a6af;
-  font-size: 9px;
-  letter-spacing: 4px;
-}
-
-@media(max-width:600px) {
-  .heading {
-    margin-bottom: 40px;
-  }
-
-  .scene {
-    width: 94vw;
-  }
-
-  .controls {
-    margin-top: 60px;
-  }
-
-  button {
-    min-width: 110px;
-    padding: 12px 15px;
-  }
+  margin-top: 20px;
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 1px;
 }
 </style>
 </head>
 
 <body>
 
-<main class="page">
+<h1>JACK PANG</h1>
 
-  <header class="heading">
-    <h1>JACK PANG</h1>
-    <p>YOUR PERSONAL DIGITAL EXPERIENCE</p>
-  </header>
-
-  <div class="scene" id="scene">
-
-    <div class="card" id="card">
-
-      <div class="face front">
-        <img src="1.png" alt="Business Card Front">
-      </div>
-
-      <div class="face back">
-        <img src="2.png" alt="Business Card Back">
-      </div>
-
-      <div class="card-body"></div>
-
+<div class="scene" id="scene">
+  <div class="card" id="card">
+    <div class="face front">
+      <img src="./1.png" alt="Business card front">
     </div>
 
+    <div class="face back">
+      <img src="./2.png" alt="Business card back">
+    </div>
   </div>
+</div>
 
-  <div class="controls">
-    <button id="flipBtn">FLIP CARD ↻</button>
-    <button id="resetBtn">RESET</button>
-  </div>
+<div class="buttons">
+  <button id="flip">FLIP CARD</button>
+  <button id="reset">RESET</button>
+</div>
 
-  <p class="hint">
-    DRAG TO ROTATE · 360° EXPERIENCE
-  </p>
-
-  <footer class="footer">
-    MONEY · TIME · FREEDOM
-  </footer>
-
-</main>
+<div class="hint">DRAG TO ROTATE · CLICK FLIP TO TURN</div>
 
 <script>
 const scene = document.getElementById("scene");
 const card = document.getElementById("card");
+const flipButton = document.getElementById("flip");
+const resetButton = document.getElementById("reset");
 
-const flipBtn = document.getElementById("flipBtn");
-const resetBtn = document.getElementById("resetBtn");
-
-let angle = 0;
+let rotateY = 0;
+let rotateX = 0;
 let dragging = false;
-
 let startX = 0;
 let startY = 0;
-let startAngle = 0;
+let previousY = 0;
+let previousX = 0;
 
-let tiltX = 0;
-let tiltZ = 0;
-
-function render() {
+function updateCard() {
   card.style.transform =
-    `rotateX(${tiltX}deg) rotateY(${angle}deg) rotateZ(${tiltZ}deg)`;
+    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 }
 
-scene.addEventListener("pointerdown", (e) => {
+scene.addEventListener("pointerdown", (event) => {
   dragging = true;
-
-  startX = e.clientX;
-  startY = e.clientY;
-  startAngle = angle;
-
-  card.style.transition = "none";
-  scene.setPointerCapture(e.pointerId);
+  startX = event.clientX;
+  startY = event.clientY;
+  previousY = rotateY;
+  previousX = rotateX;
+  card.classList.add("dragging");
+  scene.setPointerCapture(event.pointerId);
 });
 
-scene.addEventListener("pointermove", (e) => {
+scene.addEventListener("pointermove", (event) => {
   if (!dragging) return;
 
-  const dx = e.clientX - startX;
-  const dy = e.clientY - startY;
+  const dx = event.clientX - startX;
+  const dy = event.clientY - startY;
 
-  angle = startAngle + dx * 0.65;
+  rotateY = previousY + dx * 0.65;
+  rotateX = Math.max(-25, Math.min(25, previousX - dy * 0.25));
 
-  tiltX = Math.max(-12, Math.min(12, -dy * 0.12));
-  tiltZ = Math.max(-5, Math.min(5, dx * 0.02));
-
-  render();
+  updateCard();
 });
 
 function stopDragging() {
-  if (!dragging) return;
-
   dragging = false;
-  tiltX = 0;
-  tiltZ = 0;
-
-  card.style.transition = "transform .5s ease";
-  render();
-
-  setTimeout(() => {
-    card.style.transition = "none";
-  }, 520);
+  card.classList.remove("dragging");
 }
 
 scene.addEventListener("pointerup", stopDragging);
 scene.addEventListener("pointercancel", stopDragging);
+scene.addEventListener("lostpointercapture", stopDragging);
 
-flipBtn.addEventListener("click", () => {
-  angle += 180;
-  tiltX = 0;
-  tiltZ = 0;
-  render();
+flipButton.addEventListener("click", () => {
+  rotateY += 180;
+  rotateX = 0;
+  updateCard();
 });
 
-resetBtn.addEventListener("click", () => {
-  angle = 0;
-  tiltX = 0;
-  tiltZ = 0;
-  render();
+resetButton.addEventListener("click", () => {
+  rotateY = 0;
+  rotateX = 0;
+  updateCard();
 });
 </script>
 
