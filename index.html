@@ -5,14 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jack Pang | Digital Business Card</title>
-<style>
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #151515;
-  color: white;
+  background:
+    radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f7f8fa 60%, #edf0f4 100%);
+  color: #20242a;
   font-family: Arial, sans-serif;
   display: flex;
   flex-direction: column;
@@ -22,27 +25,47 @@ body {
 }
 
 h1 {
-  font-size: 24px;
-  letter-spacing: 3px;
+  font-size: 26px;
+  letter-spacing: 5px;
+  font-weight: 600;
   margin-bottom: 10px;
+  color: #20242a;
 }
 
 .hint {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 35px;
+  color: #8b929c;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 45px;
 }
 
 .scene {
+  position: relative;
   width: min(88vw, 700px);
   aspect-ratio: 1050 / 600;
-  perspective: 1200px;
+  perspective: 1600px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
 }
 
-.scene:active { cursor: grabbing; }
+.scene:active {
+  cursor: grabbing;
+}
+
+/* Floating shadow */
+.scene::after {
+  content: "";
+  position: absolute;
+  width: 82%;
+  height: 25px;
+  left: 9%;
+  bottom: -35px;
+  background: rgba(30, 40, 55, 0.22);
+  filter: blur(25px);
+  border-radius: 50%;
+  z-index: -1;
+}
 
 .card {
   width: 100%;
@@ -50,6 +73,8 @@ h1 {
   position: relative;
   transform-style: preserve-3d;
   will-change: transform;
+  transition: filter 0.3s ease;
+  filter: drop-shadow(0 28px 30px rgba(30, 40, 55, 0.20));
 }
 
 .face {
@@ -59,8 +84,10 @@ h1 {
   height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 12px;
+  border-radius: 13px;
   overflow: hidden;
+  border: 1px solid rgba(180, 185, 195, 0.35);
+  background: white;
 }
 
 .face img {
@@ -71,38 +98,49 @@ h1 {
   pointer-events: none;
 }
 
-.front { transform: rotateY(0deg); }
-.back { transform: rotateY(180deg); }
+.front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.back {
+  transform: rotateY(180deg) translateZ(1px);
+}
 
 .controls {
   display: flex;
-  gap: 12px;
-  margin-top: 35px;
+  gap: 14px;
+  margin-top: 65px;
 }
 
 button {
-  background: transparent;
-  color: white;
-  border: 1px solid #aaa;
-  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #343a40;
+  border: 1px solid #d9dde3;
+  padding: 13px 28px;
   border-radius: 30px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 15px rgba(30, 40, 55, 0.06);
 }
 
 button:hover {
-  background: white;
-  color: black;
+  background: #20242a;
+  color: white;
+  border-color: #20242a;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(30, 40, 55, 0.15);
 }
 
 .footer {
   position: fixed;
-  bottom: 20px;
-  color: #666;
-  font-size: 11px;
-  letter-spacing: 2px;
+  bottom: 24px;
+  color: #a0a6af;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
-</style>
+
 </head>
 
 <body>
