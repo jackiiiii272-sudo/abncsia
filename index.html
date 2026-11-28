@@ -2,36 +2,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jack Pang | Digital Business Card</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #171717;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    .container { padding: 24px; }
-    img {
-      display: block;
-      width: min(90vw, 700px);
-      height: auto;
-      margin: 16px auto;
-      border-radius: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Pang | Digital Business Card</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #151515;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.hint {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.scene {
+  width: min(88vw, 700px);
+  aspect-ratio: 1050 / 600;
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.scene:active { cursor: grabbing; }
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.front { transform: rotateY(0deg); }
+.back { transform: rotateY(180deg); }
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+button {
+  background: transparent;
+  color: white;
+  border: 1px solid #aaa;
+  padding: 12px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover {
+  background: white;
+  color: black;
+}
+
+.footer {
+  position: fixed;
+  bottom: 20px;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>Jack Pang</h1>
-    <p>My Digital Business Card</p>
-    <p>Welcome! My interactive card is coming soon.</p>
+
+<h1>JACK PANG</h1>
+<div class="hint">DRAG TO ROTATE · 360° EXPERIENCE</div>
+
+<div class="scene" id="scene">
+  <div class="card" id="card">
+    <div class="face front">
+      <img src="1.png" alt="Jack Pang business card front">
+    </div>
+    <div class="face back">
+      <img src="2.png" alt="Jack Pang business card back">
+    </div>
   </div>
+</div>
+
+<div class="controls">
+  <button id="rotateBtn">FLIP CARD ↻</button>
+  <button id="resetBtn">RESET</button>
+</div>
+
+<div class="footer">MONEY · TIME · FREEDOM</div>
+
+<script>
+const scene = document.getElementById("scene");
+const card = document.getElementById("card");
+const rotateBtn = document.getElementById("rotateBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let angle = 0;
+let dragging = false;
+let startX = 0;
+let lastAngle = 0;
+
+function render() {
+  card.style.transform = `rotateY(${angle}deg)`;
+}
+
+scene.addEventListener("pointerdown", e => {
+  dragging = true;
+  startX = e.clientX;
+  lastAngle = angle;
+  scene.setPointerCapture(e.pointerId);
+});
+
+scene.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  angle = lastAngle + (e.clientX - startX) * 0.6;
+  render();
+});
+
+scene.addEventListener("pointerup", () => {
+  dragging = false;
+});
+
+scene.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
+rotateBtn.addEventListener("click", () => {
+  angle += 180;
+  render();
+});
+
+resetBtn.addEventListener("click", () => {
+  angle = 0;
+  render();
+});
+</script>
+
 </body>
 </html>
