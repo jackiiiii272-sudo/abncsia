@@ -4,98 +4,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f8fa">
 <title>Jack Pang | Digital Business Card</title>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #252932;
-  background:
-    radial-gradient(ellipse at 50% 42%, #ffffff 0%, #fafbfc 48%, #edf0f4 100%);
+  background: radial-gradient(circle at center, #ffffff, #f4f5f7);
+  font-family: Arial, sans-serif;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #252932;
 }
 
 .page {
   width: 100%;
   min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 25px 18px 55px;
-  position: relative;
+  align-items: center;
+  padding: 25px 15px 60px;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: clamp(35px, 7vh, 65px);
+  margin-bottom: 55px;
 }
 
 .heading h1 {
-  font-size: clamp(22px, 4vw, 32px);
-  font-weight: 600;
+  font-size: clamp(23px, 4vw, 32px);
   letter-spacing: 7px;
-  color: #20242b;
-  margin-bottom: 12px;
+  font-weight: 600;
 }
 
 .heading p {
   color: #9299a4;
   font-size: 10px;
   letter-spacing: 3px;
+  margin-top: 12px;
 }
 
 .scene {
-  width: min(86vw, 760px);
+  width: min(88vw, 760px);
   aspect-ratio: 1050 / 600;
-  perspective: 1500px;
-  position: relative;
+  perspective: 1600px;
   cursor: grab;
   touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
+  position: relative;
 }
 
 .scene:active {
   cursor: grabbing;
 }
 
-/* Ground shadow */
-.shadow {
-  position: absolute;
-  width: 75%;
-  height: 30px;
-  left: 12.5%;
-  bottom: -48px;
-  background: rgba(40, 48, 60, 0.23);
-  filter: blur(28px);
-  border-radius: 50%;
-  transition: all 0.3s ease;
-  pointer-events: none;
-}
-
 .card {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
   transform-style: preserve-3d;
   will-change: transform;
-  filter:
-    drop-shadow(0 18px 18px rgba(30, 40, 55, 0.10))
-    drop-shadow(0 35px 35px rgba(30, 40, 55, 0.13));
+  filter: drop-shadow(0 25px 24px rgba(0,0,0,.16));
 }
 
 .face {
@@ -106,104 +83,106 @@ body {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
+  border: 1px solid #d1d5da;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border: 1px solid rgba(160, 170, 185, 0.35);
 }
 
 .face img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  display: block;
+  object-fit: fill;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
+/* FRONT: 1.png */
 .front {
-  transform: rotateY(0deg) translateZ(1px);
+  transform: rotateY(0deg) translateZ(2px);
 }
 
+/* BACK: 2.png */
 .back {
-  transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg) translateZ(2px);
 }
 
-/* Controls */
+/* Card edge */
+.card-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    #e4e6e9,
+    #aeb4bc,
+    #e7e9ec
+  );
+  transform: translateZ(-2px);
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 .controls {
   display: flex;
-  gap: 14px;
-  margin-top: clamp(65px, 10vh, 90px);
+  gap: 12px;
+  margin-top: 70px;
 }
 
-.btn {
+button {
   min-width: 125px;
   padding: 13px 22px;
-  border: 1px solid #d9dde3;
-  border-radius: 50px;
-  background: rgba(255, 255, 255, 0.8);
-  color: #343a40;
-  font-size: 10px;
+  border-radius: 30px;
+  border: 1px solid #d8dce2;
+  background: rgba(255,255,255,.85);
+  color: #303640;
+  font-size: 11px;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 5px 18px rgba(30, 40, 55, 0.06);
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+  transition: .25s ease;
 }
 
-.btn:hover {
-  color: #fff;
+button:hover {
   background: #252932;
-  border-color: #252932;
+  color: white;
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(30, 40, 55, 0.15);
 }
 
-.btn:active {
-  transform: scale(0.96);
-}
-
-.instruction {
-  margin-top: 24px;
-  color: #a2a8b1;
+.hint {
+  color: #a0a6af;
   font-size: 10px;
   letter-spacing: 2px;
+  margin-top: 24px;
   text-align: center;
 }
 
 .footer {
-  position: absolute;
+  position: fixed;
   bottom: 22px;
-  color: #a4aab3;
+  color: #a0a6af;
   font-size: 9px;
   letter-spacing: 4px;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .page {
-    padding-left: 12px;
-    padding-right: 12px;
+@media(max-width:600px) {
+  .heading {
+    margin-bottom: 40px;
   }
 
   .scene {
-    width: 92vw;
-  }
-
-  .heading h1 {
-    letter-spacing: 5px;
+    width: 94vw;
   }
 
   .controls {
-    gap: 9px;
+    margin-top: 60px;
   }
 
-  .btn {
-    min-width: 112px;
+  button {
+    min-width: 110px;
     padding: 12px 15px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn, .shadow {
-    transition: none;
   }
 }
 </style>
@@ -219,27 +198,36 @@ body {
   </header>
 
   <div class="scene" id="scene">
-    <div class="shadow" id="shadow"></div>
 
     <div class="card" id="card">
 
-      <div class="face front">
-        <img src="./1.png" alt="Jack Pang business card front">
+      <!-- BACK SIDE: 2.png -->
+      <div class="face back">
+        <img src="./2.png"
+             alt="Jack Pang card back"
+             draggable="false">
       </div>
 
-      <div class="face back">
-        <img src="./2.png" alt="Jack Pang business card back">
+      <!-- FRONT SIDE: 1.png -->
+      <div class="face front">
+        <img src="./1.png"
+             alt="Jack Pang card front"
+             draggable="false">
       </div>
+
+      <div class="card-edge"></div>
 
     </div>
   </div>
 
   <div class="controls">
-    <button class="btn" id="flipBtn">FLIP CARD ↻</button>
-    <button class="btn" id="resetBtn">RESET</button>
+    <button id="flipBtn">FLIP CARD ↻</button>
+    <button id="resetBtn">RESET</button>
   </div>
 
-  <p class="instruction">DRAG TO ROTATE · 360° EXPERIENCE</p>
+  <p class="hint">
+    DRAG TO ROTATE · 360° EXPERIENCE
+  </p>
 
   <footer class="footer">
     MONEY · TIME · FREEDOM
@@ -250,36 +238,23 @@ body {
 <script>
 const scene = document.getElementById("scene");
 const card = document.getElementById("card");
-const shadow = document.getElementById("shadow");
+
 const flipBtn = document.getElementById("flipBtn");
 const resetBtn = document.getElementById("resetBtn");
 
 let angle = 0;
-let tiltX = 0;
-let tiltY = 0;
-
 let dragging = false;
+
 let startX = 0;
 let startY = 0;
 let startAngle = 0;
 
+let tiltX = 0;
+let tiltZ = 0;
+
 function render() {
   card.style.transform =
-    `rotateX(${tiltX}deg) rotateY(${angle}deg) rotateZ(${tiltY}deg)`;
-
-  shadow.style.transform =
-    `scale(${1 - Math.min(Math.abs(tiltX), 12) / 100})`;
-}
-
-function resetTilt() {
-  tiltX = 0;
-  tiltY = 0;
-  card.style.transition = "transform 0.6s cubic-bezier(.2,.8,.2,1)";
-  render();
-
-  setTimeout(() => {
-    card.style.transition = "none";
-  }, 650);
+    `rotateX(${tiltX}deg) rotateY(${angle}deg) rotateZ(${tiltZ}deg)`;
 }
 
 scene.addEventListener("pointerdown", (e) => {
@@ -288,7 +263,6 @@ scene.addEventListener("pointerdown", (e) => {
   startY = e.clientY;
   startAngle = angle;
 
-  card.style.transition = "none";
   scene.setPointerCapture(e.pointerId);
 });
 
@@ -301,31 +275,42 @@ scene.addEventListener("pointermove", (e) => {
   angle = startAngle + dx * 0.65;
 
   tiltX = Math.max(-12, Math.min(12, -dy * 0.12));
-  tiltY = Math.max(-8, Math.min(8, dx * 0.025));
+  tiltZ = Math.max(-5, Math.min(5, dx * 0.02));
 
   render();
 });
 
-function stopDragging() {
+function stopDrag() {
   if (!dragging) return;
+
   dragging = false;
-  resetTilt();
+  tiltX = 0;
+  tiltZ = 0;
+
+  card.style.transition = "transform .5s ease";
+  render();
+
+  setTimeout(() => {
+    card.style.transition = "none";
+  }, 520);
 }
 
-scene.addEventListener("pointerup", stopDragging);
-scene.addEventListener("pointercancel", stopDragging);
+scene.addEventListener("pointerup", stopDrag);
+scene.addEventListener("pointercancel", stopDrag);
 
 flipBtn.addEventListener("click", () => {
   angle += 180;
-  resetTilt();
+  tiltX = 0;
+  tiltZ = 0;
   render();
 });
 
 resetBtn.addEventListener("click", () => {
   angle = 0;
-  resetTilt();
+  tiltX = 0;
+  tiltZ = 0;
+  render();
 });
-
 </script>
 
 </body>
